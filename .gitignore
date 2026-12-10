@@ -1,0 +1,32 @@
+# Local source materials and generated output
+/materials/
+/local/
+/private/
+/output/
+/outputs/
+/tmp/
+/temp/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.log
