@@ -1,0 +1,15 @@
+import {Deck,C} from '../skills/tsinghua-student-ppt/scripts/deck.mjs';
+import path from 'node:path';
+const out=process.argv[2];
+if(!out)throw new Error('Expected temporary output directory');
+const d=new Deck({title:'Editable object regression'});
+const s=d.slide('原生对象回归检查',{source:'Deterministic test fixture'});
+d.text(s,'中文文本保留',.6,1.4,5,.6);
+d.line(s,3,3,1,2,{arrow:true});
+d.line(s,4,4,4,2,{arrow:true});
+d.image(s,path.join(out,'wide.png'),6,1.5,3,2,{alt:'2:1 test image, contain'});
+d.image(s,path.join(out,'wide.png'),10,1.5,1.5,1.5,{fit:'crop',alt:'2:1 test image, crop'});
+d.chart(s,'bar',[{name:'原始计数',labels:['甲','乙'],values:[17,4]}],.6,4.1,6,2.4,{showLegend:false,showValue:true});
+d.table(s,[['对象','计数'],['甲','17'],['乙','4']],8,4.2,4,1.8,{colW:[2,2],rowH:.6,valign:'middle'});
+d.notes(s,['Verify native editability and flipped connectors.'],['Deterministic values: 17, 4']);
+await d.save(path.join(out,'smoke.pptx'));

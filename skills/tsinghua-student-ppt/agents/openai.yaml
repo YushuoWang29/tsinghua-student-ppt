@@ -1,0 +1,4 @@
+interface:
+  display_name: "清华学生 PPT"
+  short_description: "围绕论证、成果与角色匹配，制作证据充分、结构清晰的清华主题答辩 PPT"
+  default_prompt: "请使用 $tsinghua-student-ppt，依据我的材料制作清华主题答辩 PPT，并逐页渲染检查。"

@@ -1,0 +1,17 @@
+{
+  "status":"教学模拟；姓名、岗位和经历均为虚构测试材料",
+  "candidate":{"name":"许行舟","identity":"机械工程专业本科三年级学生","target":"学生学习发展中心项目负责人（模拟岗位）"},
+  "experiences":[
+    {"name":"工程计算学习小组","context":"参加者能跟着演示，但独立做题时常停在第一步","role":"发起人和练习设计者","team_size":4,"actions":["将完整示范改成分段练习","每次收集卡住的位置","制作常见错误卡片"],"results":{"sessions":6,"unique_participants":28,"feedback_responses":21,"reported_can_start_independently":17},"limits":"反馈是自述，不代表成绩提升；本人负责练习与复盘，两位同学讲授，另一位负责联络","artifact":"从读题到建立变量的练习单"},
+    {"name":"共享实验工具借用","context":"口头借用导致工具位置难追踪","role":"台账设计与交接协调","team_size":3,"actions":["与管理同学确认借还字段","统一工具编号","把未归还项纳入周交接"],"results":{"tools_catalogued":42,"weeks":8,"borrow_records":96,"unresolved_end":3},"limits":"42件是团队清点成果；本人搭建台账并维护前四周，另外两人继续维护","artifact":"借用台账与交接规则"},
+    {"name":"课程项目","context":"四人小组需要统一采样与误差记录","role":"数据清洗和结果可视化","team_size":4,"actions":["保存原始记录","给异常值添加原因标签","把测量结果按同一坐标绘图"],"results":{"measurement_records":120,"reviewed_abnormal_records":9},"limits":"不提供课程分数、论文、奖项或性能领先声明","artifact":"误差记录与复核单"}
+  ],
+  "turning_point":{"before":"第一次学习小组讲得完整，练习留得太少","feedback":"会听不等于会开始，面对空白文件仍不知道第一行写什么","decision":"第二次开始先让同学独立写出输入和变量，再讲方法","evidence":"保留第一版提纲和第二版练习单；第6次活动后回访21人中17人自述能独立开始","limit":"没有控制其他学习因素，只能说明反馈变化和自己的做法调整"},
+  "strength":"把别人卡住的一步，做成可以接着走的工具",
+  "plan":[
+    {"phase":"前2周","action":"收集具体卡点并挑选一个试点主题","partners":"授课同学与班级联络人","output":"需求清单与试点范围","check":"每条需求说明卡在哪一步"},
+    {"phase":"第3–6周","action":"组织两轮小组练习并复盘","partners":"2名讲授者、1名记录者","output":"可复用练习包","check":"记录完成情况与仍未解决的问题"},
+    {"phase":"第7–8周","action":"完善材料并安排下一任维护者","partners":"项目成员和接续负责人","output":"交接包与公开使用说明","check":"接续者独立试用并指出缺口"}
+  ],
+  "constraints":["任期计划尚未实施","没有个人肖像","没有绩点、排名、奖项、论文数据","只能用本人贡献证明能力，不能独占团队成果"]
+}

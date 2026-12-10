@@ -1,0 +1,11 @@
+{
+  "name": "tsinghua-student-ppt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable editable PPTX helpers for the Tsinghua student presentation skill",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": { "pptxgenjs": "4.0.1", "jszip": "3.10.1" },
+  "overrides": { "image-size": "2.0.3" }
+}

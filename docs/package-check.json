@@ -1,0 +1,9 @@
+{
+  "archive": "tsinghua-student-ppt-v1.0.0.zip",
+  "fresh_npm_ci": true,
+  "regression_tests": 6,
+  "sample_rebuilt": "professional",
+  "slide_count": 11,
+  "issues": [],
+  "native_render_backend": "powerpoint"
+}
