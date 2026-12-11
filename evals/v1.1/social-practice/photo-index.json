@@ -1,0 +1,10 @@
+{
+  "type": "AI情境图，非活动记录",
+  "base": "../../../skills/tsinghua-student-ppt/assets/scenes",
+  "files": [
+    "factory.png",
+    "floor.png",
+    "discussion.png",
+    "workbench.png"
+  ]
+}

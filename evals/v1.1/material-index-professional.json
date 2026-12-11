@@ -1,0 +1,125 @@
+{
+  "source": "evals/v1.1/professional",
+  "items": [
+    {
+      "id": "014c777fd468",
+      "file": "brief.md",
+      "bytes": 411,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/014c777fd468.md",
+      "extracted_chars": 175
+    },
+    {
+      "id": "4889c9d2ac90",
+      "file": "lab-notes.md",
+      "bytes": 406,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/4889c9d2ac90.md",
+      "extracted_chars": 154
+    },
+    {
+      "id": "f5ff6cfa1dd2",
+      "file": "report-01.png",
+      "bytes": 73217,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "cdee54f2deb0",
+      "file": "report-02.png",
+      "bytes": 81448,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "0eb2ecf5593c",
+      "file": "report.docx",
+      "bytes": 36378,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/0eb2ecf5593c.md",
+      "extracted_chars": 652
+    },
+    {
+      "id": "6466e450a16b",
+      "file": "report.pdf",
+      "bytes": 5074,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 2,
+      "text_file": "text/6466e450a16b.md",
+      "extracted_chars": 705
+    },
+    {
+      "id": "7c39d6b011c5",
+      "file": "results.json",
+      "bytes": 287031,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/7c39d6b011c5.md",
+      "extracted_chars": 286994
+    },
+    {
+      "id": "cc5cde66e686",
+      "file": "simulate.py",
+      "bytes": 4067,
+      "status": "indexed",
+      "semantic_review": "not_reviewed"
+    },
+    {
+      "id": "da147e3ec50f",
+      "file": "storyboard.json",
+      "bytes": 5429,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/da147e3ec50f.md",
+      "extracted_chars": 2930
+    },
+    {
+      "id": "da6f45e282bb",
+      "file": "storyboard.md",
+      "bytes": 5227,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/da6f45e282bb.md",
+      "extracted_chars": 2190
+    },
+    {
+      "id": "5e8fa4b4ecaa",
+      "file": "trace-1.csv",
+      "bytes": 254120,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/5e8fa4b4ecaa.md",
+      "extracted_chars": 254120
+    },
+    {
+      "id": "5b7523537430",
+      "file": "trace-2.csv",
+      "bytes": 343681,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/5b7523537430.md",
+      "extracted_chars": 343681
+    },
+    {
+      "id": "2585035455f1",
+      "file": "trace-3.csv",
+      "bytes": 357298,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/2585035455f1.md",
+      "extracted_chars": 357298
+    }
+  ],
+  "contact_sheets": [
+    "contact-01.jpg"
+  ],
+  "coverage_note": "Extraction and indexing only. Semantic reading, identity, claims, photo context and video audio are not verified."
+}

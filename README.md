@@ -1,82 +1,72 @@
 # 清华学生 PPT Skill
 
-面向清华大学学生的专业展示、社会实践等工作汇报、个人陈述答辩 skill。
+面向清华大学学生的专业展示、社会实践与组织工作汇报、个人陈述答辩。读取材料，形成讲述主线，调用有预览和精确布局的页面设计，再共同完成页面文字、视觉内容与口播备注，交付可编辑 PPTX。
 
-**结论先被看见，关系能够看懂，细节有证据可查。** 从原始材料建立论证，为内容重新构图，生成可编辑 PPTX，并检查实际渲染效果。清华主题来自核验过的视觉识别与扎实的表达方法。
+**v1.1.0**：新增 8 个可调用页面实例、混合材料流程与读取工具、文本写作示例、自由画布与原生图片裁切，以及三类共 30 页的新成片。没有图片张数、版式数量或留白比例配额；静态页为默认。原 v1.0 的视觉通过结论已在[历史记录](docs/V1-RESULTS.md)撤回。
 
-An open-source agent skill for evidence-rich Tsinghua student presentations. Three narrative routes, editable PPTX helpers, and rendered evaluation examples.
-
-## v1 的范围
-
-| 类型 | 核心问题 | v1 验证题 |
-| --- | --- | --- |
-| 专业展示：讲理 | 问题是什么、方法为何有效、结论到哪里 | 异常回波下的距离估计，可复算数值实验 |
-| 工作汇报：讲事 | 做了什么、发现什么、留下什么价值 | “工序之间”制造企业技改与岗位变化社会实践，教学模拟 |
-| 个人陈述：讲人 | 本人贡献如何证明岗位匹配 | 许行舟项目负责人竞选，教学模拟 |
-
-v1 在 Codex 工作环境中开发和自验。社会实践、个人陈述采用独立新上下文前向测试，输入仅为 skill、新题目和原始材料，未提供具体参考 PPT。专业展示由开发者完成，开发者此前读过案例，因此不声称认知上的完全盲测。
-
-**DSH 尚未实测，dsh-market 尚未提交。** 用户将接手 DSH 测试；文件结构可移植不等于已验证运行效果。实际环境、修订和验收范围见 [v1 验收记录](docs/V1-RESULTS.md)。
+An open-source agent skill for evidence-rich Tsinghua student presentations, with visual page examples, mixed-material workflows and editable PPTX tools.
 
 ## 下载与安装
 
-下载 [Releases](https://github.com/YushuoWang29/tsinghua-student-ppt/releases) 中的 skill ZIP，解压得到 `tsinghua-student-ppt/`。目录中应直接包含 `SKILL.md`，不要再多套一层同名目录。
+下载 [v1.1.0 Release](https://github.com/YushuoWang29/tsinghua-student-ppt/releases/tag/v1.1.0) 的 `tsinghua-student-ppt-v1.1.0.zip`，解压后目录应直接包含 `SKILL.md`。
 
-在 Codex 中可将该目录放入当前项目的 `.agents/skills/`，或自己的用户技能目录。也可以对 agent 明确指定解压目录中的 `SKILL.md`。
-
-从仓库安装时，复制的技能目录是 `skills/tsinghua-student-ppt/`。
-
-设计方法本身不要求特定渲染库。若使用包内制作工具，在技能目录执行：
+在 Codex 中，把目录放到项目的 `.agents/skills/` 或用户技能目录；也可直接向 agent 指定 `SKILL.md` 的路径。从仓库安装时复制 `skills/tsinghua-student-ppt/`。使用包内制作工具时，在该目录执行：
 
 ```sh
 npm ci --ignore-scripts
 ```
 
-需要 **Node.js 18+、Python 3.10+**。Windows 可用已安装的 PowerPoint 通过系统 PowerShell 渲染；其他系统可使用 LibreOffice + PyMuPDF。字体由本机提供。v1 已验证的具体组合见验收记录。
+需要 Node.js 18+、Python 3.10+。实际渲染需要 PowerPoint 或 LibreOffice；中文字体由本机提供。材料读取的可选依赖为 PyMuPDF、Pillow、ffmpeg/ffprobe，见[工具说明](skills/tsinghua-student-ppt/references/production.md)。
+
+**DSH 是优先适配目标，目前尚未实际验证；dsh-market 尚未提交。** 本版在 Codex / Windows PowerPoint 环境开发和检查。技能主体、源码和依赖均可独立安装，但这不等于 DSH 运行效果已经通过。具体范围见[v1.1 验收记录](docs/V1.1-RESULTS.md)。
 
 ## 使用
 
-向 agent 提供材料目录、答辩类型、听众与时长，例如：
-
 ```text
 请使用 $tsinghua-student-ppt。
-材料在 ./materials，制作一份6分钟的社会实践答辩PPT。
-请讲清选题、现场调研如何改变我们的认识、发现与成果、队员成长和后续工作。
-先读取材料，再安排逐页任务，生成可编辑PPTX和PDF，并逐页渲染检查。
+材料在 ./materials，做一份 6 分钟的社会实践答辩 PPT。
+里面有调研报告、照片、访谈和成果材料。请先理解材料，组织讲述逻辑，
+制作可编辑 PPTX 和 PDF，保留逐页口播备注，并检查实际渲染。
 ```
 
-材料可以是报告、访谈、数据表、照片、代码、工作记录和评价标准。已有完整信息时直接制作；影响论证的关键信息缺失时再补充。事实、计划与示意分别表达。
+可以提供报告、论文、照片、视频、简历、班级荣誉、实验记录和已有讲稿，也可以附自己的结构想法。资料足够就直接推进；缺少会改变方向的关键信息时再补充。先形成讲述骨架与逐页任务，页面和口播共同发展，完整逐字稿按需收尾。
 
-## 方法与工具
+| 路线 | 讲述重点 | 本版完整样例 |
+| --- | --- | --- |
+| 专业展示：讲理 | 问题、机制、结果与边界 | 把温度稳在目标附近，10 页，可复算数值实验 |
+| 工作汇报：讲事 | 行动、调研发现、成果与人的变化 | 工位里的学问，11 页，模拟社会实践 |
+| 个人陈述：讲人 | 本人经历、贡献与评选要求 | 从第一张照片开始，9 页，模拟奖学金答辩 |
 
-- [SKILL.md](skills/tsinghua-student-ppt/SKILL.md)：入口与三类路线。
-- [设计方法](skills/tsinghua-student-ppt/references/design.md)：观点、关系、密度、证据和观看顺序。
-- [工作汇报路线](skills/tsinghua-student-ppt/references/work-report.md)：含社会实践的选题、实地认识、成果和育人逻辑。
-- [工具与交付](skills/tsinghua-student-ppt/references/production.md)：公开依赖、渲染与结构检查。
-- [设计依据](docs/DESIGN-BASIS.md)：教学材料与案例怎样转化为方法。
+## 方法与页面库
 
-包内 helper 提供可编辑文字、图表、表格、关系图和图片组件；agent 仍需根据内容选择叙事与构图。主要数据图带内嵌工作簿，照片与原始扫描件使用嵌入图像。v1 提供静态页与分步页，不实现 Morph。
+- [SKILL.md](skills/tsinghua-student-ppt/SKILL.md)：执行入口。
+- [材料处理](skills/tsinghua-student-ppt/references/materials.md)：事实索引与视觉对象索引，按内容选择读取方式。
+- [讲述与写作](skills/tsinghua-student-ppt/references/writing.md)：标题、正文、图注、原话和口播的分工，以及原创示例。
+- [8 个页面设计](skills/tsinghua-student-ppt/references/patterns/index.md)：预览、输入条件、构图坐标、文本职责和调整方法；包含可编辑实例 PPTX。
+- [设计依据](docs/DESIGN-BASIS.md)：教学与案例的提炼方式和学习范围。
+- [三套完整成片](examples/README.md)：PPTX、PDF、总览、备注、原始材料与构建源码。
 
-## 样例与复现
+页面实例为原创教学演示。实际任务中先看相关预览，再根据材料采用、调整或重组。主要文字、表格、关系图和数据图可编辑，原始照片与文档页面保持图像。图片裁切保留嵌入的原图，不把一整页输出成不可编辑图片。
 
-[样例入口](examples/README.md) 提供三套完整成片及预览。它们是可检查的测试产物，不是下次制作时必须套用的模板。实际生成只使用 `evals/` 中的新题目和原始材料。
+## 复现与验证
 
 ```sh
 npm ci --prefix skills/tsinghua-student-ppt --ignore-scripts
 python tests/check.py
+python tests/check_v11.py
 python skills/tsinghua-student-ppt/scripts/fetch_brand.py local/brand
-python evals/professional/simulate.py
-node evals/professional/build.mjs
+python evals/v1.1/professional/simulate.py
+node evals/v1.1/build_decks.mjs
 ```
 
-`tests/check.py` 检查引用可达性、原生对象、图表数值、图片比例、反向线条和无效 OOXML；它不评价审美。GitHub Actions 只运行这类跨平台结构检查。成片仍需在实际办公软件中渲染并逐页检查。
+输入文件已随仓库提供。重新生成 DOCX/PDF 工作物需 PyMuPDF 与 python-docx，再运行 `python evals/v1.1/prepare.py`。测试覆盖文件结构、图表数据、可编辑裁切、原图保留、材料索引与数值一致性；审美仍靠打开实际成片检查。
 
-## 贡献
+本版三稿由已读参考案例的开发者制作，并交一个独立上下文审阅，不称为盲测生成。不做 A/B、同题多版本或强制双候选；验收不以平均分代替逐页问题记录。
 
-欢迎提供真实任务、可分发素材、同题输入输出与具体页面反馈。修改规则应说明改善了什么行为，附实际输出，保留事实口径和素材出处。详见 [贡献指南](CONTRIBUTING.md) 与 [路线图](docs/ROADMAP.md)。
+## 贡献与许可
 
-## 清华识别与许可
+欢迎提交具体页面反馈、真实材料任务、可公开的页面设计和 DSH 运行记录，见[贡献指南](CONTRIBUTING.md)与[路线图](docs/ROADMAP.md)。私人教学案例和官方模板原件不随包分发。
 
-官方屏幕紫色为 **#660874（RGB 102、8、116）**，来源是 [清华官方色彩规范](https://vi.tsinghua.edu.cn/gk/xxbz/scgf.htm)。标识用法依据 [官方校徽规范](https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm)。官方模板用于理解设计元素，原始模板与教学案例不随本仓库分发。
+清华官方屏幕紫色采用 **#660874**，来源为[官方色彩规范](https://vi.tsinghua.edu.cn/gk/xxbz/scgf.htm)；校徽使用依据[官方校徽规范](https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm)。官方模板提供设计元素，页面按内容重新组织。
 
-原创代码、文档与模拟测试材料采用 [MIT License](LICENSE)。官方标识、第三方字体及其他素材保留各自权利，详见 [素材说明](docs/ASSETS.md)。本项目是社区项目，非清华大学官方产品。
+原创代码、文档和模拟材料采用 [MIT License](LICENSE)。官方标识、字体等保留原权利；AI 情境图及提示词另有[素材记录](docs/ASSETS.md)。本项目是社区项目，非清华大学官方产品。

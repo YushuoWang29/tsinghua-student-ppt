@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {Deck} from '../skills/tsinghua-student-ppt/scripts/deck.mjs';
+const out=process.argv[2],d=new Deck({theme:{ink:'123456'}}),s=d.blankSlide({title:'Metadata only'});
+const img=path.join(out,'wide.png');
+d.image(s,img,.5,.5,2,2,{fit:'crop',focusX:0});
+d.image(s,img,3,.5,2,2,{fit:'crop',focusX:1});
+d.image(s,img,5.5,.5,2,2,{region:{left:.25,top:0,width:.5,height:1}});
+assert.throws(()=>d.image(s,img,0,0,2,2,{region:{left:.8,top:0,width:.5,height:1}}),/inside/);
+assert.throws(()=>d.image(s,img,0,0,0,2),/positive/);
+await d.save(path.join(out,'free-canvas.pptx'));

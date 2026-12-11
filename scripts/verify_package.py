@@ -1,4 +1,4 @@
-"""Install the released ZIP in an isolated directory and rebuild the numerical example."""
+"""Install the released ZIP in an isolated directory and rebuild a v1.1 example."""
 import argparse
 import json
 import os
@@ -37,15 +37,17 @@ def main():
                 if src.is_file() and src.suffix in ['.json','.py','.mjs']:
                     shutil.copy2(src,dst/src.name)
         subprocess.run([sys.executable,'-X','utf8','tests/check.py'],cwd=base,check=True,timeout=60)
+        shutil.copytree(ROOT/'evals/v1.1',base/'evals/v1.1',ignore=shutil.ignore_patterns('__pycache__'))
+        subprocess.run([sys.executable,'-X','utf8','tests/check_v11.py'],cwd=base,check=True,timeout=60)
         shutil.copytree(ROOT/'local/brand',base/'local/brand')
-        subprocess.run(['node','evals/professional/build.mjs'],cwd=base,check=True,timeout=60)
-        ppt=next((base/'local/eval-professional-v1').glob('*.pptx'))
+        subprocess.run(['node','evals/v1.1/build_decks.mjs','professional'],cwd=base,check=True,timeout=60)
+        ppt=next((base/'local/v1.1/professional').glob('*.pptx'))
         auditfile=base/'audit.json'
         subprocess.run([sys.executable,str(skill/'scripts/audit_pptx.py'),str(ppt),'--out',str(auditfile)],check=True,timeout=60)
         report=json.loads(auditfile.read_text(encoding='utf8'))
         if args.backend:
             subprocess.run([sys.executable,str(skill/'scripts/render.py'),str(ppt),'--out',str(base/'preview'),'--backend',args.backend],check=True,timeout=180)
-        result={'archive':args.archive.name,'fresh_npm_ci':True,'regression_tests':6,
+        result={'archive':args.archive.name,'fresh_npm_ci':True,'regression_tests':10,
                 'sample_rebuilt':'professional','slide_count':report['slide_count'],
                 'issues':report['issues'],'native_render_backend':args.backend or 'not run'}
         if args.out:

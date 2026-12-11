@@ -13,9 +13,9 @@ SKILL=ROOT/'skills/tsinghua-student-ppt'
 spec=importlib.util.spec_from_file_location('audit',SKILL/'scripts/audit_pptx.py')
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 SAMPLES={
-    'professional':('eval-professional-v1','异常回波下的距离估计_数值实验'),
-    'social-practice':('eval-social-v1','工序之间_社会实践答辩'),
-    'personal':('eval-personal-v1','许行舟_项目负责人竞选_教学模拟'),
+    'professional':('v1.1/professional','把温度稳在目标附近_数值实验'),
+    'social-practice':('v1.1/social-practice','工位里的学问_模拟社会实践'),
+    'personal':('v1.1/personal','从第一张照片开始_个人陈述'),
 }
 
 def collect():
@@ -57,7 +57,7 @@ def package():
     samplezip=dist/f'tsinghua-ppt-examples-v{version}.zip'
     with zipfile.ZipFile(samplezip,'w',zipfile.ZIP_DEFLATED) as z:
         for folder in ['examples','docs','evals/professional','evals/personal','evals/social-practice',
-                       'skills/tsinghua-student-ppt','tests','scripts']:
+                       'evals/v1.1','skills/tsinghua-student-ppt','tests','scripts']:
             for p in sorted((ROOT/folder).rglob('*')):
                 if p.is_file() and not any(x in p.parts for x in ['node_modules','__pycache__']):
                     z.write(p,p.relative_to(ROOT))

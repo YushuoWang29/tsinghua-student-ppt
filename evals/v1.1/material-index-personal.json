@@ -1,0 +1,175 @@
+{
+  "source": "evals/v1.1/personal",
+  "items": [
+    {
+      "id": "fb04a6ec7f08",
+      "file": "attendance.csv",
+      "bytes": 196,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/fb04a6ec7f08.md",
+      "extracted_chars": 196
+    },
+    {
+      "id": "014c777fd468",
+      "file": "brief.md",
+      "bytes": 478,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/014c777fd468.md",
+      "extracted_chars": 186
+    },
+    {
+      "id": "5b410b07d669",
+      "file": "facts.json",
+      "bytes": 2299,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/5b410b07d669.md",
+      "extracted_chars": 1689
+    },
+    {
+      "id": "b5c397f12361",
+      "file": "operation-card-1.pdf",
+      "bytes": 4244,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 1,
+      "text_file": "text/b5c397f12361.md",
+      "extracted_chars": 127
+    },
+    {
+      "id": "45ecfead85d9",
+      "file": "operation-card-1.png",
+      "bytes": 49010,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "535a8f7bfe44",
+      "file": "operation-card-2.pdf",
+      "bytes": 4175,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 1,
+      "text_file": "text/535a8f7bfe44.md",
+      "extracted_chars": 112
+    },
+    {
+      "id": "32dfe9ec2f6f",
+      "file": "operation-card-2.png",
+      "bytes": 43810,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "6321622f23c8",
+      "file": "operation-card-3.pdf",
+      "bytes": 4193,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 1,
+      "text_file": "text/6321622f23c8.md",
+      "extracted_chars": 119
+    },
+    {
+      "id": "dbda98b06419",
+      "file": "operation-card-3.png",
+      "bytes": 46239,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "54de5822ec5e",
+      "file": "photo-index.json",
+      "bytes": 176,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/54de5822ec5e.md",
+      "extracted_chars": 158
+    },
+    {
+      "id": "26bec992bc49",
+      "file": "repeatability.csv",
+      "bytes": 196,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/26bec992bc49.md",
+      "extracted_chars": 196
+    },
+    {
+      "id": "f5ff6cfa1dd2",
+      "file": "report-01.png",
+      "bytes": 68860,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "cdee54f2deb0",
+      "file": "report-02.png",
+      "bytes": 69304,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "a8102f546ccd",
+      "file": "report-03.png",
+      "bytes": 71271,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "0eb2ecf5593c",
+      "file": "report.docx",
+      "bytes": 36671,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/0eb2ecf5593c.md",
+      "extracted_chars": 689
+    },
+    {
+      "id": "6466e450a16b",
+      "file": "report.pdf",
+      "bytes": 6865,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 3,
+      "text_file": "text/6466e450a16b.md",
+      "extracted_chars": 788
+    },
+    {
+      "id": "da147e3ec50f",
+      "file": "storyboard.json",
+      "bytes": 5043,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/da147e3ec50f.md",
+      "extracted_chars": 2681
+    },
+    {
+      "id": "da6f45e282bb",
+      "file": "storyboard.md",
+      "bytes": 4864,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/da6f45e282bb.md",
+      "extracted_chars": 2016
+    }
+  ],
+  "contact_sheets": [
+    "contact-01.jpg"
+  ],
+  "coverage_note": "Extraction and indexing only. Semantic reading, identity, claims, photo context and video audio are not verified."
+}

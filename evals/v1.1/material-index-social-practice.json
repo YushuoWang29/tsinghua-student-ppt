@@ -1,0 +1,244 @@
+{
+  "source": "evals/v1.1/social-practice",
+  "items": [
+    {
+      "id": "fb04a6ec7f08",
+      "file": "attendance.csv",
+      "bytes": 420,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/fb04a6ec7f08.md",
+      "extracted_chars": 420
+    },
+    {
+      "id": "014c777fd468",
+      "file": "brief.md",
+      "bytes": 475,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/014c777fd468.md",
+      "extracted_chars": 185
+    },
+    {
+      "id": "c1eea5ca6381",
+      "file": "case-card-1.pdf",
+      "bytes": 4725944,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 1,
+      "text_file": "text/c1eea5ca6381.md",
+      "extracted_chars": 153
+    },
+    {
+      "id": "92302352c633",
+      "file": "case-card-1.png",
+      "bytes": 512958,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "5c079642713f",
+      "file": "case-card-2.pdf",
+      "bytes": 4725931,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 1,
+      "text_file": "text/5c079642713f.md",
+      "extracted_chars": 148
+    },
+    {
+      "id": "56dd7cd07037",
+      "file": "case-card-2.png",
+      "bytes": 519618,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "e7a61460a641",
+      "file": "case-card-3.pdf",
+      "bytes": 4725919,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 1,
+      "text_file": "text/e7a61460a641.md",
+      "extracted_chars": 141
+    },
+    {
+      "id": "87795e833f39",
+      "file": "case-card-3.png",
+      "bytes": 496320,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "7fb85341329a",
+      "file": "evening-notes.md",
+      "bytes": 263,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/7fb85341329a.md",
+      "extracted_chars": 97
+    },
+    {
+      "id": "5b410b07d669",
+      "file": "facts.json",
+      "bytes": 3068,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/5b410b07d669.md",
+      "extracted_chars": 1956
+    },
+    {
+      "id": "7e4ba2303fd0",
+      "file": "interviews.md",
+      "bytes": 2057,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/7e4ba2303fd0.md",
+      "extracted_chars": 787
+    },
+    {
+      "id": "54de5822ec5e",
+      "file": "photo-index.json",
+      "bytes": 214,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/54de5822ec5e.md",
+      "extracted_chars": 196
+    },
+    {
+      "id": "f5ff6cfa1dd2",
+      "file": "report-01.png",
+      "bytes": 77239,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "cdee54f2deb0",
+      "file": "report-02.png",
+      "bytes": 73171,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "a8102f546ccd",
+      "file": "report-03.png",
+      "bytes": 71589,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "3aa8709bcbdc",
+      "file": "report-04.png",
+      "bytes": 76048,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "c51846507100",
+      "file": "report-05.png",
+      "bytes": 70847,
+      "status": "image_indexed",
+      "semantic_review": "not_reviewed",
+      "width": 893,
+      "height": 1263
+    },
+    {
+      "id": "0eb2ecf5593c",
+      "file": "report.docx",
+      "bytes": 37404,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/0eb2ecf5593c.md",
+      "extracted_chars": 1142
+    },
+    {
+      "id": "6466e450a16b",
+      "file": "report.pdf",
+      "bytes": 11031,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "pages": 5,
+      "text_file": "text/6466e450a16b.md",
+      "extracted_chars": 1345
+    },
+    {
+      "id": "5dd09fd9d7a3",
+      "file": "skill-map.md",
+      "bytes": 298,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/5dd09fd9d7a3.md",
+      "extracted_chars": 110
+    },
+    {
+      "id": "da147e3ec50f",
+      "file": "storyboard.json",
+      "bytes": 6194,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/da147e3ec50f.md",
+      "extracted_chars": 3282
+    },
+    {
+      "id": "da6f45e282bb",
+      "file": "storyboard.md",
+      "bytes": 5969,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/da6f45e282bb.md",
+      "extracted_chars": 2467
+    },
+    {
+      "id": "080aa4ecd8d8",
+      "file": "video-demo.mp4",
+      "bytes": 227576,
+      "status": "video_frames_extracted",
+      "semantic_review": "not_reviewed",
+      "duration_seconds": 6.0,
+      "audio_review": "not_transcribed",
+      "frames": [
+        {
+          "seconds": 1.0,
+          "file": "video/080aa4ecd8d8/01.jpg"
+        },
+        {
+          "seconds": 3.0,
+          "file": "video/080aa4ecd8d8/02.jpg"
+        },
+        {
+          "seconds": 5.0,
+          "file": "video/080aa4ecd8d8/03.jpg"
+        }
+      ],
+      "warning": "Frames are a sampling index; inspect relevant clips and audio before quoting or claiming a complete review"
+    },
+    {
+      "id": "ff407387e747",
+      "file": "video-demo.srt",
+      "bytes": 212,
+      "status": "text_extracted",
+      "semantic_review": "not_reviewed",
+      "text_file": "text/ff407387e747.md",
+      "extracted_chars": 124
+    }
+  ],
+  "contact_sheets": [
+    "contact-01.jpg"
+  ],
+  "coverage_note": "Extraction and indexing only. Semantic reading, identity, claims, photo context and video audio are not verified."
+}

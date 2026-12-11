@@ -11,16 +11,34 @@
 ```js
 import { Deck, C } from '/path/to/skill/scripts/deck.mjs';
 const d = new Deck({ title: '课程实验汇报', author: '汇报人', font: 'Microsoft YaHei' });
-const s = d.slide('误差主要来自边缘区域', { section: '结果', source: '本次实验记录' });
-d.text(s, '为图表和具体证据安排画面', 0.55, 1.4, 7, 0.5, { size: 24 });
-// 按设计稿添加真实图表、图片、关系图和注释。
+const s = d.blankSlide({ title: '误差主要来自边缘区域' });
+d.text(s, '误差主要来自边缘区域', 0.55, 0.5, 10, 0.7, { size: 30, bold: true });
+// 从已读材料添加真实图表、图片、关系图和必要注释。
 d.notes(s, ['解释误差与采样位置的关系。'], ['实验记录的具体位置或链接']);
 await d.save('/path/to/output/report.pptx');
 ```
 
 方法签名和选项见 `scripts/deck.mjs`，使用前读取。`d.chart` 与 `d.table` 接受 PptxGenJS 原生选项，复杂图表查阅该库文档。保留构建源码与数据，便于后续改稿。
 
-`d.image` 接受 PNG/JPEG，默认按比例完整显示；`fit:'crop'` 填满指定区域。其他格式先转为兼容图片或使用原生对象。`d.save` 为图表补齐与作者字体一致的东亚字体声明，保留原生图表与数据工作簿；实际字体仍须在渲染机器上存在。
+`blankSlide` 没有自动标题、边线或页脚，适合照片主导、跨区关系图、密集成果页等。旧 `slide` 方法保留供既有代码使用；它的默认页头不是本 skill 的默认构图。`theme` 可调整内容配色，官方品牌色另按规范处理。
+
+`d.image` 接受 PNG/JPEG，默认等比完整显示。`fit:'crop'` 填满区域；`focusX/focusY`（0–1）控制余量从哪边裁去；`region:{left,top,width,height}` 指定原图的归一化局部。嵌入原图并使用 PowerPoint 原生裁切，不把裁好的缩略图当唯一原件。`mask` 提供可编辑透明遮罩，`highlight` 提供可编辑局部框。裁切要保留人物动作、工作物与关键关系，不能只剩人脸。
+
+`d.save` 为图表补齐作者字体对应的东亚字体声明，保留原生图表与数据工作簿；实际字体仍须在渲染机器上存在。原生曲线选项包括 `lineDataSymbol:'none'` 与 `catAxisLabelFrequency:'12'`，不能假设无效选项会报错，必须看最终图表。
+
+## 混合材料读取
+
+```sh
+python scripts/index_materials.py /path/to/materials --out /path/to/index
+```
+
+工具只读原材料，输出状态表、文本和图片联系表；PDF 需 PyMuPDF，图片索引需 Pillow，视频元数据/抽帧需 ffmpeg 或 ffprobe。可用 `--ffmpeg /path/to/ffmpeg --video-frames 6` 指定抽帧工具。DOCX/PPTX/XLSX 文本提取使用 Python 标准库，不重算公式。视频的语音、动作连续性与完整上下文须另行读取。无依赖或读取失败会明确标记 `unread`，不会伪装为已理解。
+
+按 [材料流程](materials.md) 继续语义阅读。索引不自动替代查原页、识别人和事、核对数据、选择有用照片。扫描 PDF 没有可靠文字时，保留渲染图并明确 OCR 缺口。
+
+## 调用页面实例
+
+先看 [实例索引](patterns/index.md)，再读选中实例的预览与规格。`node scripts/build_patterns.mjs examples.pptx P04 P06` 可重建指定的可编辑实例。构建源码是布局起点，材料、文字与关系需要重写；没有合适实例时直接用低层组件组织页面。
 
 ## 渲染与检查
 
@@ -37,4 +55,4 @@ await d.save('/path/to/output/report.pptx');
 
 ## 能力边界
 
-包内工具提供静态页与相邻分步页，不实现 Morph，也不保证任意软件的动画播放效果。校色和可编辑内容可移植，字体和渲染后端仍需在目标环境核验。v1 的 DSH 实际运行结果另行记录，不根据文件格式推定通过。
+包内工具提供静态页与相邻分步页，不实现 Morph。校色和可编辑内容可移植，字体和渲染后端仍需在目标环境核验。DSH 的实际运行结果另行记录，不根据文件格式推定通过。

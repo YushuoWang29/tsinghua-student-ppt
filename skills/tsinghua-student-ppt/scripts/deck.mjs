@@ -26,24 +26,30 @@ export function imageDimensions(file) {
   throw new Error(`Image dimensions unavailable. Use PNG/JPEG or add a native image with explicit sizing: ${file}`);
 }
 
-/** Low-level editable primitives. No fixed slide templates or automatic content shortening. */
+/** Editable primitives used by free compositions and the documented page examples. */
 export class Deck {
-  constructor({title='',author='',font='Microsoft YaHei',subject=''}={}) {
+  constructor({title='',author='',font='Microsoft YaHei',subject='',theme={}}={}) {
     this.pptx = new pptxgen();
     this.pptx.layout='LAYOUT_WIDE';
     this.pptx.author=author; this.pptx.subject=subject; this.pptx.title=title;
     this.pptx.company=''; this.pptx.lang='zh-CN';
     this.pptx.theme={headFontFace:font,bodyFontFace:font,lang:'zh-CN'};
-    this.font=font; this.records=[];
-    for (const [name,bg,fg] of [['light',C.white,C.muted],['dark',C.dark,'C8B9CF']]) {
+    this.font=font; this.records=[]; this.colors={...C,...theme};
+    for (const [name,bg,fg] of [['light',this.colors.white,this.colors.muted],['dark',this.colors.dark,'C8B9CF']]) {
       this.pptx.defineSlideMaster({title:name,background:{color:bg},
         objects:[{line:{x:0.5,y:7.05,w:12.32,h:0,line:{color:name==='dark'?'62486C':C.line,width:0.5}}}],
         slideNumber:{x:12.4,y:7.1,w:0.38,h:0.18,fontFace:font,fontSize:9,color:fg,align:'right',margin:0}});
     }
   }
+  blankSlide({title='',background=this.colors.white,section=''}={}) {
+    const s=this.pptx.addSlide();
+    s.background={color:background};s._qaIndex=this.records.length;
+    this.records.push({title,section,cover:false,blank:true,objects:[]});
+    return s;
+  }
   slide(title,{section='',source='',dark=false,cover=false}={}) {
     const s=this.pptx.addSlide(cover?{}:{masterName:dark?'dark':'light'});
-    s.background={color:dark?C.dark:C.white}; s._qaIndex=this.records.length;
+    s.background={color:dark?this.colors.dark:this.colors.white}; s._qaIndex=this.records.length;
     this.records.push({title,section,cover,objects:[]});
     if(!cover) {
       if(section) this.text(s,section,0.53,0.22,11.9,0.22,{size:10.5,color:dark?'C8B9CF':C.muted});
@@ -53,7 +59,7 @@ export class Deck {
     return s;
   }
   record(s,type,x,y,w,h,name) { this.records[s._qaIndex].objects.push({type,x,y,w,h,name}); }
-  text(s,text,x,y,w,h,{size=22,color=C.ink,bold=false,align='left',valign='top',name='',...opts}={}) {
+  text(s,text,x,y,w,h,{size=22,color=this.colors.ink,bold=false,align='left',valign='top',name='',...opts}={}) {
     s.addText(text,{x,y,w,h,fontFace:this.font,fontSize:size,color,bold,align,valign,margin:0,
       breakLine:false,paraSpaceAfterPt:0,wrap:true,lang:'zh-CN',objectName:name||`Text ${this.records[s._qaIndex].objects.length+1}`,...opts});
     this.record(s,'text',x,y,w,h,name||String(typeof text==='string'?text:'rich text').slice(0,60));
@@ -72,20 +78,33 @@ export class Deck {
       flipH:x2<x1,flipV:y2<y1,line:{color,width,endArrowType:arrow?'triangle':'none',...opts}});
     this.record(s,'line',Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1),'line');
   }
-  image(s,file,x,y,w,h,{fit='contain',alt='',...opts}={}) {
+  image(s,file,x,y,w,h,{fit='contain',alt='',focusX=.5,focusY=.5,region=null,...opts}={}) {
     if(!fs.existsSync(file)) throw new Error(`Missing image: ${file}`);
     const dim=imageDimensions(file);
-    if(fit==='crop') {
-      s.addImage({path:file,x,y,w:dim.width/96,h:dim.height/96,sizing:{type:'cover',w,h},altText:alt,...opts});
+    if(w<=0||h<=0)throw new Error('Image frame dimensions must be positive');
+    if(fit==='crop'||region) {
+      const r=region||{left:0,top:0,width:1,height:1};
+      if(![r.left,r.top,r.width,r.height,focusX,focusY].every(Number.isFinite)||r.left<0||r.top<0||r.width<=0||r.height<=0||r.left+r.width>1.000001||r.top+r.height>1.000001||focusX<0||focusX>1||focusY<0||focusY>1)
+        throw new Error('Crop region and focus must be inside the source image (0..1)');
+      const rw=dim.width*r.width,rh=dim.height*r.height,k=Math.max(w/rw,h/rh);
+      const px=dim.width*r.left+(rw-w/k)*focusX,py=dim.height*r.top+(rh-h/k)*focusY;
+      s.addImage({path:file,x,y,w:dim.width*k,h:dim.height*k,sizing:{type:'crop',x:px*k,y:py*k,w,h},altText:alt,...opts});
     } else {
       const scale=Math.min(w/dim.width,h/dim.height), iw=dim.width*scale,ih=dim.height*scale;
       s.addImage({path:file,x:x+(w-iw)/2,y:y+(h-ih)/2,w:iw,h:ih,altText:alt,...opts});
     }
     this.record(s,'image',x,y,w,h,alt||path.basename(file));
   }
+  mask(s,x,y,w,h,{color='000000',transparency=40,...opts}={}) {
+    if(transparency<0||transparency>100)throw new Error('Transparency must be 0..100');
+    this.rect(s,x,y,w,h,color,{fill:{color,transparency},...opts});
+  }
+  highlight(s,x,y,w,h,{color=this.colors.gold,width=2,...opts}={}) {
+    this.rect(s,x,y,w,h,color,{fill:{color,transparency:100},line:{color,width},...opts});
+  }
   chart(s,type,data,x,y,w,h,opts={}) {
     if(!Array.isArray(data)||!data.length) throw new Error('Chart needs nonempty data');
-    s.addChart(type,data,{x,y,w,h,fontFace:this.font,chartColors:[C.purple,C.teal,C.gold],
+    s.addChart(type,data,{x,y,w,h,fontFace:this.font,chartColors:[this.colors.purple,this.colors.teal,this.colors.gold],
       showLegend:true,legendPos:'b',legendFontFace:this.font,legendFontSize:14,
       catAxisLabelFontFace:this.font,catAxisLabelFontSize:14,valAxisLabelFontFace:this.font,valAxisLabelFontSize:14,
       dataLabelFontFace:this.font,titleFontFace:this.font,catAxisTitleFontFace:this.font,
@@ -93,7 +112,7 @@ export class Deck {
       showTitle:false,showBorder:false,showValue:false,showCatName:false,
       catAxisLineColor:C.line,valAxisLineColor:C.line,
       valGridLine:{color:'E5DEE8',width:0.5},
-      showMarker:true,markerSize:5,lineSize:2,showLine:true,
+      lineDataSymbol:'circle',lineDataSymbolSize:6,lineSize:2,
       ...opts});
     this.record(s,'chart',x,y,w,h,opts.objectName||String(type));
   }

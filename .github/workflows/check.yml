@@ -13,3 +13,4 @@ jobs:
           python-version: '3.12'
       - run: npm ci --prefix skills/tsinghua-student-ppt --ignore-scripts
       - run: python tests/check.py
+      - run: python tests/check_v11.py

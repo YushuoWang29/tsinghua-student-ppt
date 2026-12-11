@@ -1,0 +1,20 @@
+{
+  "version": "1.1.0",
+  "sha256": {
+    "examples/personal/deck.pdf": "b03ec65c55a98f69ee961fe6421d6ab6e436206fbfdaf4df313931e538dc8370",
+    "examples/personal/deck.pptx": "37344f07584671343f65721483566869e4614fbaec6213e79b40054fb6ea2747",
+    "examples/professional/deck.pdf": "116c60e028d6a509abc2d28a5294876c8256cdeaef7d0d7f146acfe99f2e0a49",
+    "examples/professional/deck.pptx": "3a8b24e15176fd866717cc668c72d887d8dcc88b6592835b33b5d690e7d4066a",
+    "examples/social-practice/deck.pdf": "5aaf3be2140e459641abaa9cc76642f1d4dc1e7f2ce405faacf10b4d0c6bb64a",
+    "examples/social-practice/deck.pptx": "52d25067c5e4a5b9da9855e2346217f5912b0a9845d541ab48913feed223c1cd"
+  },
+  "package_verification": {
+    "archive": "tsinghua-student-ppt-v1.1.0.zip",
+    "fresh_npm_ci": true,
+    "regression_tests": 10,
+    "sample_rebuilt": "professional",
+    "slide_count": 10,
+    "issues": [],
+    "native_render_backend": "powerpoint"
+  }
+}
