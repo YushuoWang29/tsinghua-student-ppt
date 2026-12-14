@@ -1,6 +1,6 @@
 {
   "type": "AI情境图，非本人照片",
-  "base": "../../../skills/tsinghua-student-ppt/assets/scenes",
+  "base": "../../../legacy/tsinghua-student-ppt/assets/scenes",
   "files": [
     "workbench.png",
     "discussion.png"

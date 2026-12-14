@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Deck, C } from '../../skills/tsinghua-student-ppt/scripts/deck.mjs';
+import { Deck, C } from '../../legacy/tsinghua-student-ppt/scripts/deck.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=path.resolve(here,'../..');

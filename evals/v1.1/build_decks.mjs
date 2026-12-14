@@ -2,11 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {Deck,C,imageDimensions} from '../../skills/tsinghua-student-ppt/scripts/deck.mjs';
+import {Deck,C,imageDimensions} from '../../legacy/tsinghua-student-ppt/scripts/deck.mjs';
 
 const BASE=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=path.resolve(BASE,'../..');
-const SCENES=path.join(ROOT,'skills/tsinghua-student-ppt/assets/scenes');
+const SCENES=path.join(ROOT,'legacy/tsinghua-student-ppt/assets/scenes');
 const read=(route,name)=>JSON.parse(fs.readFileSync(path.join(BASE,route,name),'utf8'));
 const scene=n=>path.join(SCENES,n+'.png');
 const f=(v,n=2)=>Number(v).toFixed(n);

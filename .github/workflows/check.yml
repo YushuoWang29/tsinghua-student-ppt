@@ -1,16 +1,24 @@
-name: Skill and PPTX structure
+name: Skill and plugin
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: npm test
       - run: npm ci --prefix skills/tsinghua-student-ppt --ignore-scripts
-      - run: python tests/check.py
-      - run: python tests/check_v11.py
+      - run: python -m unittest discover -s tests -p "check*.py"
+      - run: python scripts/assemble_release.py
+      - run: python scripts/verify_package.py dist/tsinghua-student-ppt-v*.zip
+      - run: npm pack --ignore-scripts --pack-destination dist
+      - run: python scripts/check_plugin.py dist/*.tgz dist/*.zip

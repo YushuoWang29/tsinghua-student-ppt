@@ -1,4 +1,4 @@
-import { Deck, C, imageDimensions } from '../../skills/tsinghua-student-ppt/scripts/deck.mjs';
+import { Deck, C, imageDimensions } from '../../legacy/tsinghua-student-ppt/scripts/deck.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

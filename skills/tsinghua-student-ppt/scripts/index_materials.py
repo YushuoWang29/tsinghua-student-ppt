@@ -59,7 +59,7 @@ def inventory(root,out,video_frames=6,ffmpeg_path=None,ffprobe_path=None):
     root=root.resolve();out=out.resolve()
     if root==out:raise ValueError('Output directory must differ from the source directory')
     out.mkdir(parents=True,exist_ok=True);(out/'text').mkdir(exist_ok=True)
-    items=[];images=[]
+    items=[];images=[];seen={}
     for file in source_files(root,out):
         rel=file.relative_to(root).as_posix();key=hashlib.sha256(rel.encode()).hexdigest()[:12]
         item={'id':key,'file':rel,'bytes':file.stat().st_size,'status':'indexed','semantic_review':'not_reviewed'}
@@ -82,7 +82,12 @@ def inventory(root,out,video_frames=6,ffmpeg_path=None,ffprobe_path=None):
                 from PIL import Image,ImageOps
                 with Image.open(file) as im:
                     im=ImageOps.exif_transpose(im);item['width'],item['height']=im.size
-                item['status']='image_indexed';images.append((key,file))
+                item['status']='image_indexed'
+                item['aspect']=round(item['width']/item['height'],4)
+                content=hashlib.sha256(file.read_bytes()).hexdigest()
+                item['sha256']=content
+                if content in seen:item['same_file_as']=seen[content]
+                else:seen[content]=key;images.append((key,file))
             elif ext in VIDEO:
                 probe=ffprobe_path or shutil.which('ffprobe');ffmpeg=ffmpeg_path or shutil.which('ffmpeg')
                 if probe:

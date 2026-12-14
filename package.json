@@ -1,0 +1,41 @@
+{
+  "name": "dsh-tsinghua-student-ppt",
+  "version": "1.0.0",
+  "description": "清华学生答辩 PPT · 整理材料、撰写讲稿、按库内版式和全局配色制作可编辑 PowerPoint",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YushuoWang29/tsinghua-student-ppt.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "skills",
+    "tsinghua",
+    "pptx"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills/tsinghua-student-ppt/SKILL.md",
+    "skills/tsinghua-student-ppt/agents/openai.yaml",
+    "skills/tsinghua-student-ppt/references/**/*.md",
+    "skills/tsinghua-student-ppt/references/**/*.json",
+    "skills/tsinghua-student-ppt/scripts/*.py",
+    "skills/tsinghua-student-ppt/scripts/*.ps1",
+    "skills/tsinghua-student-ppt/scripts/*.mjs",
+    "skills/tsinghua-student-ppt/package.json",
+    "skills/tsinghua-student-ppt/package-lock.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/plugin.test.mjs"
+  }
+}

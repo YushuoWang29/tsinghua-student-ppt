@@ -1,58 +1,62 @@
-# 工具与交付
+# 逐页制作与复核
 
-本 skill 的设计方法与工具解耦。可使用当前环境中能够产出可编辑 PPTX 并渲染的工具。包内提供 Node.js + PptxGenJS 的公开依赖实现，避免依赖特定 harness 的私有服务。
+以下命令在技能目录运行，替换为实际文件路径和本次所选编号。Python 3.11+ 标准库可完成检索与结构核验。制作可用 python-pptx、PowerPoint 或其他能保存原生对象的工具。按本包自带库检索。若用户明确另给研究库，atlas 和 strict 每条命令加 `--study 文件路径`。没有配套实测数据的外部库只能查阅。包内标为研究用途的内容不具备对外发布资格。
 
-## 包内工具
+在 DSH 插件内，技能目录是 SKILL.md 所在的资源目录。不要修改安装目录。如需 Node 工具，把该技能目录完整复制到本次工作区的临时目录，在副本中运行 `npm ci --ignore-scripts --no-audit --no-fund`，再从该处使用 pptxgenjs 和 jszip。临时脚本和输出放在工作区。
 
-在 skill 目录执行 `npm ci`。依赖锁定在 package-lock.json。需要 Node.js 18+ 和 Python 3.10+；渲染需要额外的 PowerPoint 或 LibreOffice。中文字体由操作系统提供。
-
-`scripts/deck.mjs` 导出 `Deck` 和 `C`，提供文字、线、形状、图片、图表、表格等低层组件。它不替你选择叙事或版式。为当前内容写 `.mjs` 构建文件，导入绝对路径或相对路径的 helper。所有坐标以英寸计，字体以 pt 计。
-
-```js
-import { Deck, C } from '/path/to/skill/scripts/deck.mjs';
-const d = new Deck({ title: '课程实验汇报', author: '汇报人', font: 'Microsoft YaHei' });
-const s = d.blankSlide({ title: '误差主要来自边缘区域' });
-d.text(s, '误差主要来自边缘区域', 0.55, 0.5, 10, 0.7, { size: 30, bold: true });
-// 从已读材料添加真实图表、图片、关系图和必要注释。
-d.notes(s, ['解释误差与采样位置的关系。'], ['实验记录的具体位置或链接']);
-await d.save('/path/to/output/report.pptx');
-```
-
-方法签名和选项见 `scripts/deck.mjs`，使用前读取。`d.chart` 与 `d.table` 接受 PptxGenJS 原生选项，复杂图表查阅该库文档。保留构建源码与数据，便于后续改稿。
-
-`blankSlide` 没有自动标题、边线或页脚，适合照片主导、跨区关系图、密集成果页等。旧 `slide` 方法保留供既有代码使用；它的默认页头不是本 skill 的默认构图。`theme` 可调整内容配色，官方品牌色另按规范处理。
-
-`d.image` 接受 PNG/JPEG，默认等比完整显示。`fit:'crop'` 填满区域；`focusX/focusY`（0–1）控制余量从哪边裁去；`region:{left,top,width,height}` 指定原图的归一化局部。嵌入原图并使用 PowerPoint 原生裁切，不把裁好的缩略图当唯一原件。`mask` 提供可编辑透明遮罩，`highlight` 提供可编辑局部框。裁切要保留人物动作、工作物与关键关系，不能只剩人脸。
-
-`d.save` 为图表补齐作者字体对应的东亚字体声明，保留原生图表与数据工作簿；实际字体仍须在渲染机器上存在。原生曲线选项包括 `lineDataSymbol:'none'` 与 `catAxisLabelFrequency:'12'`，不能假设无效选项会报错，必须看最终图表。
-
-## 混合材料读取
+## 从讲稿进入制片
 
 ```sh
-python scripts/index_materials.py /path/to/materials --out /path/to/index
+python scripts/atlas.py list
+python scripts/atlas.py compare S016 S022
+python scripts/atlas.py show S016
+python scripts/palette.py list
+python scripts/palette.py show T01
+python scripts/strict.py init 任务目录/plan.json S016 S022 --palette T01
+python scripts/strict.py plan 任务目录/plan.json
 ```
 
-工具只读原材料，输出状态表、文本和图片联系表；PDF 需 PyMuPDF，图片索引需 Pillow，视频元数据/抽帧需 ffmpeg 或 ffprobe。可用 `--ffmpeg /path/to/ffmpeg --video-frames 6` 指定抽帧工具。DOCX/PPTX/XLSX 文本提取使用 Python 标准库，不重算公式。视频的语音、动作连续性与完整上下文须另行读取。无依赖或读取失败会明确标记 `unread`，不会伪装为已理解。
+先写整份口语稿或沿用用户稿，按要展示的内容分段。选型以后，在 init 和 plan 之间填完 pages。默认 delivery 为 live。仅做独立阅读文件时，初始化加 `--delivery reading`，按原稿自足性核对，无需口播。旧清单重新制作现场汇报时补入 live 和逐页 speech。可由脚本写入。命令中的版式和配色编号均为示意。先读[全局配色](colors.md)，每页共享计划顶层 palette。绘制时用角色标记，先保存角色底稿。每次改选都先重查候选和说明。
 
-按 [材料流程](materials.md) 继续语义阅读。索引不自动替代查原页、识别人和事、核对数据、选择有用照片。扫描 PDF 没有可靠文字时，保留渲染图并明确 OCR 缺口。
+| 字段 | 记录 |
+|---|---|
+| id / task | 本库编号、讲到本段时听众需要同时看见什么。 |
+| speech | 现场稿填本页实际要讲的完整话语，连读各页应得到全稿。停顿、留读或待问的附页可以只标实际用途。不要把来源和制作说明当口播。 |
+| alternative / why_rejected | 另一候选编号，填入同一批材料后具体哪个对应、数量、形状或前后依赖不合适。 |
+| mapping | 逐区说明实际内容如何落实必保关系。将各组照片、图注、重点、例外和落点逐个指清。 |
+| sources | 文件名或位置组成的数组。数值、引语另记定位信息。 |
+| reading | 随讲解要让听众认出或比出什么，注明具体对象、部位或对照关系。独立阅读稿填无讲解时读者需要看懂的内容。这是自查依据，无须作为结论印上屏。 |
+| repeat | 再次采用同一版式时新增该字段。说明前后两次要追踪的对象和必须保持的位置。 |
 
-## 调用页面实例
+把每页 speech 同步到演讲者备注，来源另存 sources。用户另有备注要求时按其要求交付。若修改配图或换页，复核指代和翻页位置，按最终放映顺序更新口语稿与备注。
 
-先看 [实例索引](patterns/index.md)，再读选中实例的预览与规格。`node scripts/build_patterns.mjs examples.pptx P04 P06` 可重建指定的可编辑实例。构建源码是布局起点，材料、文字与关系需要重写；没有合适实例时直接用低层组件组织页面。
+## 以库中的外框为起点
 
-## 渲染与检查
+可在自己的制作脚本中读取 references/library/locks.json 的 pages[编号].anchors。每行依次为名称、类型、左、上、宽、高，按 1600×900。外框直接换算到实际画幅，例如 960×540 pt 时乘 0.6。用原作的可见字高试排，不能直接把像素当作字号。图、文字、底板和线分开，保留原作的层次与底纹。图片保持比例裁切，按实际内容核对可见区。研究库的静态页按标明的可读状态制作。锚点是必查的一组对象，仍要恢复完整说明中的其他细节。
 
-1. `python scripts/audit_pptx.py report.pptx --out audit.json`：读取保存后的 OOXML，检查文件结构、字体、数据图表、备注、图片和可疑占位文字。报告不是审美评分。
-2. Windows PowerPoint：`python scripts/render.py report.pptx --out preview --backend powerpoint`。使用系统 PowerShell 调用 PowerPoint，脚本以只读方式打开文件，导出 PNG 和 PDF，只关闭自己打开的文稿，不退出用户的 PowerPoint。
-3. LibreOffice：`python scripts/render.py report.pptx --out preview --backend libreoffice`。需要 `soffice` 和 PyMuPDF；使用独立用户配置目录。跨软件可能改变字体或效果，记录实际后端。
-4. 打开每页 PNG，按 [验收标准](acceptance.md) 检查。原生 PPTX/PDF 的渲染比代码预览更能反映最终效果。修改后重新导出并看受影响页面。
+- 每一行对应独立的顶层对象。pic 为嵌入图片，text 为含字的原生文本框，shape 为无字图形或线，any 可用同位置的原生图表、表格、图片、图形或文字。持有文字的色带要把底和文字分开。多行作为一项时放进同一文本框。当前核验要求展开组合、显式写入外框和可见文字，竖题可用同一框内逐字断行。
+- 用图形实现遮罩、边线等细节。指定拼图或说明图允许在该图片区组合素材。严禁贴整页截图、空对象占位、藏对象凑数或加入另一套版面。图片和几何外框按原值生成，核验容许四边各 14 像素的微小误差。文字框中心在指定区域内，边缘允许 16 像素排印差异。不同锚点不能共用一个对象。
+- 规定组数填不满、某一例外缺少依据、需要删除主结构或增加新的信息区，都回到选材与重新配页。照片重复或换个裁切不能冒充多件证据。真实照、示意图、引用和本组成果要分别署明。
 
-结构检查发现越界时检查是否属于有意出血的背景，发现重叠时区分有意遮罩与误挡文字。最终判断以画面语义和实际阅读效果为准。
+## 验收静态成片
 
-## 输出
+对有讲稿的页，check.json 中的 speech_review 按文档顺序拼接原生文字。忽略空白、标点及大小写后，若整段讲稿都出现在其中，full_text_visible 为真。查看是有意展示原话，还是直接粘贴整段。这个提示不拦截交付。数值不识别图片内文字，也不判断改写、实际阅读顺序、讲稿时长和演讲者备注是否同步。需要回看原片和备注。
 
-默认交付 `.pptx` 与 `.pdf`，需要时提供逐页讲稿、构建源码与来源表。图片不使用机器上的临时路径作为外部链接，全部嵌入文稿。最终输出目录里只保留交付物。
+```sh
+python scripts/palette.py apply 任务目录/plan.json 任务目录/角色底稿.pptx 任务目录/答辩.pptx
+python scripts/strict.py check 任务目录/plan.json 任务目录/答辩.pptx --out 任务目录/check.json
+python scripts/render.py 任务目录/答辩.pptx --backend powerpoint --out 任务目录/预览
+python scripts/audit_pptx.py 任务目录/答辩.pptx
+```
 
-## 能力边界
+可选 libreoffice 渲染。核验会按放映顺序回读 OOXML，检查编号、实际对象类型、位置、隐藏页、图片引用和重复占位。失败就修复后重跑。plan 只查字段，check 不判断文字真伪、层级、对象遮挡、引语是否支撑结论。查看 check.json 的 other 列表和渲染图，核对余下对象是否服务原作，以及下表。
 
-包内工具提供静态页与相邻分步页，不实现 Morph。校色和可编辑内容可移植，字体和渲染后端仍需在目标环境核验。DSH 的实际运行结果另行记录，不根据文件格式推定通过。
+| 原作的阅读关系 | 在成片上实际检查 |
+|---|---|
+| 逐组读图文 | 逐图指认图注和对应事物，检查每组例外、窄幅裁切、前景和后排图片露出的内容。 |
+| 清单与部分样例 | 逐项核数和单位，辨清每一组的载体、遮叠顺序与题带。完整目录逐行连图和抽样陈列是不同关系。 |
+| 对读与推演 | 核对对应项、两侧的证据、图中每条连线和层与层的逻辑。不要把未知写成确定。 |
+| 现场配合 | 按备注试讲。每次需要观众找图、辨认或比较时，确认对象已经出现，位置与归属准确，阅读时间够用。只看屏幕检查视觉关系，不用屏幕复原讲稿。 |
+| 独立阅读 | 没有讲者的文件才单独检验全文是否自足。 |
+
+随包 V 规格查询和预览供库维护使用。现阶段交付只走上述 S 流程，禁止自定任务。

@@ -22,14 +22,14 @@
 
 ## 原始素材与生成
 
-AI 情境图与原始提示词在 [assets/scenes](../../skills/tsinghua-student-ppt/assets/scenes/SOURCES.md)。照片索引使用仓库相对路径。`prepare.py` 用 PyMuPDF 与 python-docx 生成模拟报告、工作物、签到表；`professional/simulate.py` 生成确定性数值结果，数据不是硬件实测。个人测试值是虚构记录，不能证明真实装置性能。
+AI 情境图与原始提示词在 [assets/scenes](../../legacy/tsinghua-student-ppt/assets/scenes/SOURCES.md)。照片索引使用仓库相对路径。`prepare.py` 用 PyMuPDF 与 python-docx 生成模拟报告、工作物、签到表；`professional/simulate.py` 生成确定性数值结果，数据不是硬件实测。个人测试值是虚构记录，不能证明真实装置性能。
 
 专业数值检查包括积分步长 0.2 s 改为 0.1 s 后的超调差，以及 20 W 平衡温度与解析式的一致性。控制器比较是该课程案例的研究内容，不是对 skill 架构做 A/B 测试。
 
 视频夹具由讨论情境图封装，重新生成命令：
 
 ```sh
-ffmpeg -loop 1 -i skills/tsinghua-student-ppt/assets/scenes/discussion.png -t 6 -vf scale=1280:-2 -r 12 -c:v libx264 -pix_fmt yuv420p evals/v1.1/social-practice/video-demo.mp4
+ffmpeg -loop 1 -i legacy/tsinghua-student-ppt/assets/scenes/discussion.png -t 6 -vf scale=1280:-2 -r 12 -c:v libx264 -pix_fmt yuv420p evals/v1.1/social-practice/video-demo.mp4
 ```
 
 此视频不验证真实动作理解、长视频处理或语音识别。扫描文档 OCR、陌生图片中的身份确认和研究原始数据真实性仍需具体任务中的额外证据。

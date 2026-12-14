@@ -14,8 +14,8 @@
 ```powershell
 node evals/social-practice/build.mjs
 python evals/social-practice/finalize.py
-python skills/tsinghua-student-ppt/scripts/audit_pptx.py local/eval-social-v1/工序之间_社会实践答辩.pptx --out local/eval-social-v1/audit.json
-python skills/tsinghua-student-ppt/scripts/render.py local/eval-social-v1/工序之间_社会实践答辩.pptx --out local/eval-social-v1/preview --backend powerpoint
+python legacy/tsinghua-student-ppt/scripts/audit_pptx.py local/eval-social-v1/工序之间_社会实践答辩.pptx --out local/eval-social-v1/audit.json
+python legacy/tsinghua-student-ppt/scripts/render.py local/eval-social-v1/工序之间_社会实践答辩.pptx --out local/eval-social-v1/preview --backend powerpoint
 ```
 
 默认输出目录为 `local/eval-social-v1`，与执行命令时的当前目录无关。构建生成PPTX、几何记录、事实副本、页面计划和逐页讲者备注。视觉验收记录由实际检查后另外填写，不自动宣称通过。

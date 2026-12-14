@@ -1,70 +1,74 @@
-"""Collect reviewed renders and build the portable skill ZIP. Run after visual QA."""
-import hashlib
-import importlib.util
-import json
-import math
-import shutil
-import zipfile
+"""Build the portable Codex ZIP. Never collect research assets or old decks."""
+import hashlib, json, zipfile, re
 from pathlib import Path
-from PIL import Image, ImageDraw
 
-ROOT=Path(__file__).resolve().parents[1]
-SKILL=ROOT/'skills/tsinghua-student-ppt'
-spec=importlib.util.spec_from_file_location('audit',SKILL/'scripts/audit_pptx.py')
-mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-SAMPLES={
-    'professional':('v1.1/professional','把温度稳在目标附近_数值实验'),
-    'social-practice':('v1.1/social-practice','工位里的学问_模拟社会实践'),
-    'personal':('v1.1/personal','从第一张照片开始_个人陈述'),
-}
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / 'skills/tsinghua-student-ppt'
+ALLOWED = ['SKILL.md','agents/openai.yaml','package.json','package-lock.json',
+           'scripts/atlas.py','scripts/strict.py','scripts/palette.py','references/palettes.json','references/colors.md','references/library/locks.json','scripts/deck.mjs','scripts/studio.mjs','scripts/composition.mjs','scripts/layout.py','scripts/render.py','scripts/audit_pptx.py',
+           'scripts/index_materials.py','scripts/fetch_brand.py',
+           'scripts/build_layout.ps1','scripts/finish_layout.py','scripts/sequence.py','scripts/join.ps1',
+           'references/brand.md','references/production.md','references/materials.md','references/work-story.md',
+           'references/library/designs.json','references/library/pages/index.json','references/library/sequences/routes.json']
 
-def collect():
-    for name,(folder,stem) in SAMPLES.items():
-        source=ROOT/'local'/folder
-        dest=ROOT/'examples'/name;dest.mkdir(parents=True,exist_ok=True)
-        ppt=source/(stem+'.pptx')
-        pdf=source/'preview'/(stem+'.pdf')
-        report=mod.audit(ppt)
-        if report['issues']:raise ValueError(f'{name}: {report["issues"]}')
-        render=json.loads((source/'preview/render.json').read_text(encoding='utf8'))
-        if len(render['pages'])!=report['slide_count']:raise ValueError('Render count mismatch')
-        shutil.copy2(ppt,dest/'deck.pptx');shutil.copy2(pdf,dest/'deck.pdf')
-        report['file']=f'examples/{name}/deck.pptx'
-        (dest/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
-        notes=['# 逐页讲述备注','', '从交付 PPTX 的原生备注读取。时长为建议分配，未经真人演练。','']
-        for slide in report['slides']:
-            notes.extend([f'## 第 {slide["page"]} 页','',slide['notes'],''])
-        (dest/'speaker-notes.md').write_text('\n'.join(notes),encoding='utf8')
-        canvas=Image.new('RGB',(1120,math.ceil(report['slide_count']/3)*235+20),'#EAE5ED')
-        draw=ImageDraw.Draw(canvas)
-        for i,file in enumerate(render['pages']):
-            img=Image.open(source/'preview'/file).convert('RGB');img.thumbnail((360,203))
-            x=10+(i%3)*370;y=10+(i//3)*235
-            canvas.paste(img,(x,y));draw.text((x,y+207),str(i+1),fill='#271D2B')
-        canvas.save(dest/'overview.jpg',quality=92)
-        shutil.copy2(dest/'overview.jpg',source/'contact-sheet-final.jpg')
-        print(f'{name}: {report["slide_count"]} slides, {len(report["charts"])} native charts')
+def examples(skill):
+    folder=skill/'references/library/pages'
+    registry=json.loads((folder/'index.json').read_text('utf8'))
+    routes=json.loads((folder.parent/'sequences/routes.json').read_text('utf8'))
+    files={}
+    for group,pages in routes.items():
+        if not group.startswith('@') or not isinstance(pages,list) or not pages or any(i not in registry for i in pages):raise ValueError('Unknown page in group')
+    for ident,row in registry.items():
+        if not re.fullmatch(r'V[0-9]{3,}',ident) or row.get('status')!='approved' or not row.get('review') or row.get('redistributable') is not True:
+            raise ValueError('Not reviewed for public use: '+ident)
+        for suffix,key in [('.json','sha256'),('.jpg','thumbnailSHA256')]:
+            f=folder/(ident+suffix)
+            if f.is_symlink() or hashlib.sha256(f.read_bytes()).hexdigest()!=row[key]:raise ValueError('Changed example: '+ident)
+            if suffix=='.jpg' and not f.read_bytes().startswith(b'\xff\xd8\xff'):raise ValueError('Invalid JPEG')
+            if suffix=='.json':
+                spec=json.loads(f.read_text('utf8'))
+                if spec.get('source') or spec.get('source_copy_for_reconstruction_only') or spec['id']!=ident or spec['schema']!='thu.page-layout/1' or not spec.get('objects') or not spec.get('editorial'):raise ValueError('Incomplete measured example')
+            files[f.relative_to(skill).as_posix()]=f
+    return files
+
+# Fingerprints of the public text descriptions and structural anchors.
+TEXT_DIGEST = '9ed43a4c499a0021865a86146ba3d766e2e4baca80e55b1c548bc4a2b85cd39e'
+
+LOCK_DIGEST = 'ce7e5b6f3f6a7e8d17d4c30bdec62c4ab339ee660782a94a654c9886d1c0362d'
+
+PALETTE_DIGEST = '8c3ceeaf18a8e681e0d12af0faafbdcc5e74a2db0f4b8d715bb333739dbf4570'
+
+def reviewed_text(skill):
+    path = skill / 'references/library/designs.json'
+    if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != TEXT_DIGEST:
+        raise ValueError('Unreviewed design text')
+    constraints = path.with_name('locks.json')
+    if constraints.is_symlink() or hashlib.sha256(constraints.read_bytes()).hexdigest() != LOCK_DIGEST:
+        raise ValueError('Unexpected layout constraints')
+    palette=skill/'references/palettes.json'
+    if palette.is_symlink() or hashlib.sha256(palette.read_bytes()).hexdigest()!=PALETTE_DIGEST:
+        raise ValueError('Unexpected global color library')
+    return json.loads(path.read_text('utf8'))
 
 def package():
+    reviewed_text(SKILL)
     version=json.loads((SKILL/'package.json').read_text(encoding='utf8'))['version']
-    dist=ROOT/'dist';dist.mkdir(exist_ok=True)
-    target=dist/f'tsinghua-student-ppt-v{version}.zip'
-    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(SKILL.rglob('*')):
-            if not p.is_file() or any(x in p.parts for x in ['node_modules','__pycache__']):continue
-            z.write(p,Path('tsinghua-student-ppt')/p.relative_to(SKILL))
-        z.write(ROOT/'LICENSE','tsinghua-student-ppt/LICENSE')
-    samplezip=dist/f'tsinghua-ppt-examples-v{version}.zip'
-    with zipfile.ZipFile(samplezip,'w',zipfile.ZIP_DEFLATED) as z:
-        for folder in ['examples','docs','evals/professional','evals/personal','evals/social-practice',
-                       'evals/v1.1','skills/tsinghua-student-ppt','tests','scripts']:
-            for p in sorted((ROOT/folder).rglob('*')):
-                if p.is_file() and not any(x in p.parts for x in ['node_modules','__pycache__']):
-                    z.write(p,p.relative_to(ROOT))
-        for name in ['LICENSE','README.md','CONTRIBUTING.md','evals/make_source_artifacts.py']:
-            z.write(ROOT/name,name)
-    hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [target,samplezip]}
-    (dist/'SHA256SUMS.txt').write_text(''.join(f'{h}  {n}\n' for n,h in hashes.items()),encoding='utf8')
-    print(json.dumps(hashes,indent=2))
+    target=ROOT/f'dist/tsinghua-student-ppt-v{version}.zip'
+    target.parent.mkdir(exist_ok=True)
+    files={f: SKILL/f for f in ALLOWED}
+    files['LICENSE']=ROOT/'LICENSE'
+    files.update(examples(SKILL))
+    extras={f.relative_to(SKILL).as_posix() for f in (SKILL/'references').rglob('*') if f.is_file()}-set(files)
+    if extras:raise ValueError('Unregistered references: '+str(extras))
+    with zipfile.ZipFile(target,'w') as z:
+        for name,p in sorted(files.items()):
+            if p.is_symlink() or not p.resolve().is_relative_to(ROOT):raise ValueError(name)
+            z.writestr(zipfile.ZipInfo(f'{SKILL.name}/{name}'),p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+    size=target.stat().st_size
+    if size>5*1024**2:raise ValueError('ZIP exceeds internal size budget')
+    checksum=hashlib.sha256(target.read_bytes()).hexdigest()
+    target.with_suffix('.sha256').write_text(f'{checksum}  {target.name}\n',encoding='utf8')
+    print(f'{target.name}  {size} bytes  {len(files)} entries  {checksum}')
+    return target
 
-if __name__=='__main__':collect();package()
+if __name__=='__main__':package()

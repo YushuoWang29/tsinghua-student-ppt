@@ -7,8 +7,8 @@
 以下命令从仓库根目录执行。需要 Node.js 18+、Python 3.10+；Node 依赖安装在 skill 目录内，不安装全局包。
 
 ```powershell
-npm --prefix skills/tsinghua-student-ppt ci
-python skills/tsinghua-student-ppt/scripts/fetch_brand.py local/brand
+npm --prefix legacy/tsinghua-student-ppt ci
+python legacy/tsinghua-student-ppt/scripts/fetch_brand.py local/brand
 node evals/personal/build.mjs
 python evals/personal/verify_outputs.py
 ```
@@ -29,7 +29,7 @@ python evals/personal/verify_outputs.py local/personal-custom
 Windows 下使用已安装的 PowerPoint 对实际 PPTX 导出 PDF 和逐页 PNG：
 
 ```powershell
-python skills/tsinghua-student-ppt/scripts/render.py local/eval-personal-v1/许行舟_项目负责人竞选_教学模拟.pptx --out local/eval-personal-v1/preview --backend powerpoint
+python legacy/tsinghua-student-ppt/scripts/render.py local/eval-personal-v1/许行舟_项目负责人竞选_教学模拟.pptx --out local/eval-personal-v1/preview --backend powerpoint
 python evals/personal/verify_outputs.py --rendered
 ```
 

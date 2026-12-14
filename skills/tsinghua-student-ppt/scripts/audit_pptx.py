@@ -1,6 +1,9 @@
 """Inspect saved PPTX objects. This is structural QA, not visual acceptance."""
 import argparse
 import json
+import io
+import posixpath
+import math
 import re
 import zipfile
 import xml.etree.ElementTree as ET
@@ -11,6 +14,32 @@ NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
       'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
       'c': 'http://schemas.openxmlformats.org/drawingml/2006/chart'}
 EMU = 914400
+
+def audit_workbook(z, name, chart, issues):
+    # The generated native bar and line charts use vertical numeric ranges on Sheet1.
+    refs=[]
+    for ref in chart.findall('.//c:val/c:numRef', NS):
+        m=re.fullmatch(r"Sheet1!\$([A-Z]+)\$(\d+):\$\1\$(\d+)",ref.findtext('c:f','',NS))
+        if not m:continue
+        for cell in ref.findall('c:numCache/c:pt', NS):
+            v=cell.findtext('c:v','',NS)
+            if v:refs.append((m[1]+str(int(m[2])+int(cell.get('idx'))),float(v)))
+    if not refs:return 0
+    try:
+        rels=ET.fromstring(z.read(posixpath.join('ppt/charts/_rels',posixpath.basename(name)+'.rels')))
+        target=next(r.get('Target') for r in rels if r.get('Target','').lower().endswith('.xlsx'))
+        book=posixpath.normpath(posixpath.join('ppt/charts',target))
+        with zipfile.ZipFile(io.BytesIO(z.read(book))) as data:
+            sheet=ET.fromstring(data.read('xl/worksheets/sheet1.xml'))
+            values={c.get('r'):c.findtext('{*}v') for c in sheet.findall('.//{*}c') if c.get('t','n')=='n'}
+        for cell,num in refs:
+            v=values.get(cell)
+            if not v or not math.isclose(float(v),num,rel_tol=1e-12):
+                issues.append(dict(type='chart-workbook-mismatch',file=name,cell=cell,cached=num,saved=v))
+        return len(refs)
+    except (ValueError,KeyError,StopIteration,ET.ParseError,zipfile.BadZipFile) as e:
+        issues.append(dict(type='chart-workbook-unreadable',file=name,error=str(e)))
+        return 0
 
 def audit(file):
     with zipfile.ZipFile(file) as z:
@@ -40,7 +69,7 @@ def audit(file):
             for ext in root.findall('.//a:ext', NS):
                 if any(int(ext.get(k, '0')) < 0 for k in ('cx', 'cy')):
                     issues.append({'page': i, 'type': 'invalid-negative-extent', 'attributes': dict(ext.attrib)})
-            for x in root.findall('.//p:sp/p:spPr/a:xfrm', NS) + root.findall('.//p:pic/p:spPr/a:xfrm', NS):
+            for x in root.findall('.//p:sp/p:spPr/a:xfrm', NS) + root.findall('.//p:pic/p:spPr/a:xfrm', NS) + root.findall('.//p:graphicFrame/p:xfrm',NS):
                 off, ext = x.find('a:off', NS), x.find('a:ext', NS)
                 if off is None or ext is None:
                     continue
@@ -64,7 +93,7 @@ def audit(file):
         for name in names:
             if re.fullmatch(r'ppt/charts/chart\d+.xml', name):
                 root = ET.fromstring(z.read(name))
-                charts.append({'file': name, 'has_external_data': root.find('c:externalData', NS) is not None,
+                charts.append({'file': name, 'workbook_values_checked': audit_workbook(z,name,root,issues), 'has_external_data': root.find('c:externalData', NS) is not None,
                                'values': [x.text for x in root.findall('.//c:numCache/c:pt/c:v', NS)]})
         return {'file': str(file.resolve()), 'slide_count': len(slides), 'size_inches': [width,height],
                 'media_count': len([n for n in names if n.startswith('ppt/media/') and not n.endswith('/')]),

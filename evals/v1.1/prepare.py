@@ -8,7 +8,7 @@ from docx import Document
 
 ROOT=Path(__file__).resolve().parent
 REPO=ROOT.parents[1]
-SCENES=REPO/'skills/tsinghua-student-ppt/assets/scenes'
+SCENES=REPO/'legacy/tsinghua-student-ppt/assets/scenes'
 
 def save_json(file,data):file.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
 def pdf_report(file,title,sections,accent=(.36,.07,.42)):
@@ -112,7 +112,7 @@ def social():
     with (folder/'attendance.csv').open('w',encoding='utf8',newline='') as f:
         w=csv.writer(f);w.writerow(['participant_id','attended','simulation']);w.writerows([[f'S{i:02}',1,True] for i in range(1,33)])
     (folder/'video-demo.srt').write_text('1\n00:00:00,000 --> 00:00:03,000\n[模拟字幕] 先记录动作，再追问判断依据。\n\n2\n00:00:03,000 --> 00:00:06,000\n[模拟字幕] 这段素材用于检查视频索引，不是真实访谈录音。\n',encoding='utf8')
-    save_json(folder/'photo-index.json',{'type':'AI情境图，非活动记录','base':'../../../skills/tsinghua-student-ppt/assets/scenes','files':['factory.png','floor.png','discussion.png','workbench.png']})
+    save_json(folder/'photo-index.json',{'type':'AI情境图，非活动记录','base':'../../../legacy/tsinghua-student-ppt/assets/scenes','files':['factory.png','floor.png','discussion.png','workbench.png']})
 
 def personal():
     folder=ROOT/'personal';folder.mkdir(parents=True,exist_ok=True)
@@ -141,7 +141,7 @@ def personal():
     for i,(t,sub,steps) in enumerate(cards,1):card(folder/f'operation-card-{i}.pdf',t,sub,steps,accent=[(.36,.07,.42),(.13,.45,.43),(.58,.38,.13)][i-1])
     with (folder/'attendance.csv').open('w',encoding='utf8',newline='') as f:
         w=csv.writer(f);w.writerow(['participant_id','session1','session2']);w.writerows([[f'P{i:02}',int(i<=12),int(i>6)] for i in range(1,19)])
-    save_json(folder/'photo-index.json',{'type':'AI情境图，非本人照片','base':'../../../skills/tsinghua-student-ppt/assets/scenes','files':['workbench.png','discussion.png']})
+    save_json(folder/'photo-index.json',{'type':'AI情境图，非本人照片','base':'../../../legacy/tsinghua-student-ppt/assets/scenes','files':['workbench.png','discussion.png']})
 
 def professional():
     folder=ROOT/'professional'

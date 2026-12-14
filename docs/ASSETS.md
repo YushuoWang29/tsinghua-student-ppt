@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 清华校徽原图 | [清华官方校徽页面](https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm) | skill 提供原址获取脚本；校徽嵌入清华主题示范稿；其权利不转为 MIT |
 | 清华色彩规范图 | [清华官方色彩页面](https://vi.tsinghua.edu.cn/gk/xxbz/scgf.htm) | 用于核验 RGB；获取脚本保留原图与哈希 |
-| v1.1 的 4 张情境图 | 内置 imagegen 生成 | [原图、完整提示词与用途](../skills/tsinghua-student-ppt/assets/scenes/SOURCES.md)；不是真实现场或人物履历证据 |
+| v1.1 的 4 张情境图 | 内置 imagegen 生成 | [原图、完整提示词与用途](../legacy/tsinghua-student-ppt/assets/scenes/SOURCES.md)；不是真实现场或人物履历证据 |
 | v1.1 页面实例 | `scripts/build_patterns.mjs` | 8 页原创教学构图，数值为示意；附可编辑 PPTX 和真实渲染，未复制私人案例页面 |
 | v1.1 模拟工作物 | `evals/v1.1/prepare.py` 与各题 facts.json | 原创教学夹具，PDF/PNG 可随项目分享，人物、活动、反馈与事迹均为模拟 |
 | v1.1 专业展示数据 | `evals/v1.1/professional/simulate.py` | 确定性计算实验，可复算，不冒充硬件实测 |

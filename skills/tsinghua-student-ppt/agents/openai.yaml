@@ -1,4 +1,4 @@
 interface:
-  display_name: "清华学生 PPT"
-  short_description: "围绕论证、成果与角色匹配，制作证据充分、结构清晰的清华主题答辩 PPT"
-  default_prompt: "请使用 $tsinghua-student-ppt，依据我的材料制作清华主题答辩 PPT，并逐页渲染检查。"
+  display_name: "清华学生答辩"
+  short_description: "从学生的现场讲稿出发，安排图文与讲解，按库内版式和全局配色制作可编辑答辩稿"
+  default_prompt: "请用 $tsinghua-student-ppt 整理我的汇报材料，准备现场讲稿和配合讲解的清华风格可编辑答辩 PPT。"

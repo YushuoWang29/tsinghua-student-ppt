@@ -40,8 +40,8 @@ v1.0 的视觉通过结论已撤回，见 [修正记录](V1-RESULTS.md)。v1.1 �
 
 重新阅读教学文本，并查看机械力量、含英咀华、Ohayou Robotto、沙漠下暴雨、BRÜCKE、班级答辩和多份专业汇报的代表页。观察重点是：原始图像/工作物怎样获得面积，不同信息怎样用表格或空间关系组织，标题/图注/原话/成果数字怎样分工，以及每页如何接续讲述。来源材料不随发布包上传。
 
-- [页面库](../skills/tsinghua-student-ppt/references/patterns/index.md)：8 个原创可编辑演示，每个附真实预览、坐标、输入要求与适配方式。它们提炼参考案例的设计逻辑，不逐字搬用私人案例内容。
-- [写作示例](../skills/tsinghua-student-ppt/references/writing.md)：具体事实如何变成标题、正文、图注和口播；保留提问、陈述、原话、技术标注和有经历支撑的抒情等不同声音。
-- [材料流程](../skills/tsinghua-student-ppt/references/materials.md)：事实和视觉对象分别建索引；先形成讲述骨架，再让页面与口头备注共同发展，完整讲稿按需收尾。
+- [页面库](../legacy/tsinghua-student-ppt/references/patterns/index.md)：8 个原创可编辑演示，每个附真实预览、坐标、输入要求与适配方式。它们提炼参考案例的设计逻辑，不逐字搬用私人案例内容。
+- [写作示例](../legacy/tsinghua-student-ppt/references/writing.md)：具体事实如何变成标题、正文、图注和口播；保留提问、陈述、原话、技术标注和有经历支撑的抒情等不同声音。
+- [材料流程](../legacy/tsinghua-student-ppt/references/materials.md)：事实和视觉对象分别建索引；先形成讲述骨架，再让页面与口头备注共同发展，完整讲稿按需收尾。
 
 v1.1 三稿由已读案例的开发者制作，并交一个新上下文独立审阅；不称为盲测生成。没有完整独立个人陈述案例的限制仍存在。验收不设置图片数量、构图数量或留白比例配额，也不以删除图片代替设计。

@@ -1,5 +1,6 @@
 import pptxgen from 'pptxgenjs';
 import JSZip from 'jszip';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,6 +25,34 @@ export function imageDimensions(file) {
     }
   }
   throw new Error(`Image dimensions unavailable. Use PNG/JPEG or add a native image with explicit sizing: ${file}`);
+}
+
+// In PptxGenJS 4.0.1 a true zero can be serialized as <v></v> in
+// Sheet1. Repair only cells whose corresponding cached chart point is 0.
+// A missing sample must stay missing.
+async function restoreWorkbookZeros(zip,chartName,xml) {
+  const zeros=new Set();
+  for(const ref of xml.matchAll(/<c:val>\s*<c:numRef>([\s\S]*?)<\/c:numRef>/g)) {
+    const range=ref[1].match(/<c:f>Sheet1!\$([A-Z]+)\$(\d+):\$\1\$(\d+)<\/c:f>/);
+    if(!range)continue;
+    for(const pt of ref[1].matchAll(/<c:pt idx="(\d+)">\s*<c:v>([^<]+)<\/c:v>/g)){
+      if(pt[2].trim()!=='' && Number(pt[2])===0)
+        zeros.add(range[1]+(Number(range[2])+Number(pt[1])));
+    }
+  }
+  if(!zeros.size)return;
+  const relations=await zip.file('ppt/charts/_rels/'+path.posix.basename(chartName)+'.rels').async('string');
+  const target=relations.match(/Target="(\.\.\/embeddings\/[^"]+\.xlsx)"/)?.[1];
+  if(!target)return;
+  const name=path.posix.join('ppt/charts',target);
+  const book=await JSZip.loadAsync(await zip.file(name).async('nodebuffer'));
+  const sheet='xl/worksheets/sheet1.xml',before=await book.file(sheet).async('string');
+  const after=before.replace(/(<c r="([A-Z]+\d+)"[^>]*><v>)<\/v>/g,(all,prefix,cell)=>
+    zeros.has(cell)?prefix+'0</v>':all);
+  if(before!==after){
+    book.file(sheet,after);
+    zip.file(name,await book.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
+  }
 }
 
 /** Editable primitives used by free compositions and the documented page examples. */
@@ -139,9 +168,27 @@ export class Deck {
         return `<a:${tag}${attrs}>${clean.replace(/(<a:latin\b[^>]*typeface="([^"]*)"[^>]*\/>)/,
           (_,latin,face)=>`${latin}<a:ea typeface="${face}"/><a:cs typeface="${face}"/>`)}</a:${tag}>`;
       });
+      await restoreWorkbookZeros(zip,name,patched);
       zip.file(name,patched);
     }
-    if(Object.keys(zip.files).some(n=>/^ppt\/charts\/chart\d+\.xml$/.test(n)))
+    // For repeated placements keep the original binary once. PowerPoint stores
+    // focus, crop and alt text on the picture, independent of its image part.
+    const original=new Map(),alias=new Map();
+    for(const name of Object.keys(zip.files).filter(n=>/^ppt\/media\/image-[^/]+\.(png|jpe?g)$/i.test(n))) {
+      const digest=createHash('sha256').update(await zip.file(name).async('nodebuffer')).digest('hex');
+      if(original.has(digest))alias.set(path.posix.basename(name),original.get(digest));
+      else original.set(digest,path.posix.basename(name));
+    }
+    if(alias.size){
+      for(const name of Object.keys(zip.files).filter(n=>n.startsWith('ppt/')&&n.endsWith('.rels'))) {
+        const xml=await zip.file(name).async('string');
+        const updated=xml.replace(/Target="\.\.\/media\/([^"]+)"/g,(all,file)=>
+          alias.has(file)?'Target="../media/'+alias.get(file)+'"':all);
+        if(updated!==xml)zip.file(name,updated);
+      }
+      for(const file of alias.keys())zip.remove('ppt/media/'+file);
+    }
+    if(alias.size||Object.keys(zip.files).some(n=>/^ppt\/charts\/chart\d+\.xml$/.test(n)))
       fs.writeFileSync(file,await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
     fs.writeFileSync(file.replace(/\.pptx$/i,'.geometry.json'),JSON.stringify({width:13.333333,height:7.5,slides:this.records},null,2));
     return file;
